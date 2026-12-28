@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <title>مزرعة الأحلام</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="gameShell">
+    <canvas id="game" aria-label="لعبة المزرعة"></canvas>
+
+    <header class="hud">
+      <div class="brand"><span class="brandIcon">🌾</span><div><small>مزرعة الأحلام</small><strong id="dayTitle">اليوم 1</strong></div></div>
+      <div class="stats">
+        <div class="stat"><span>🥚</span><strong id="eggs">0</strong></div>
+        <div class="stat"><span>🌽</span><strong id="corn">0</strong></div>
+        <div class="stat"><span>💰</span><strong id="coins">0</strong></div>
+      </div>
+    </header>
+
+    <aside class="quests">
+      <div class="panelTitle"><span>مهام اليوم</span><b id="clock">06:00</b></div>
+      <div class="quest" id="qEgg"><span class="questIcon">🥚</span><div><b>اجمع البيض</b><small><i id="eggProgress"></i></small></div><strong id="eggCount">0/5</strong></div>
+      <div class="quest" id="qCrop"><span class="questIcon">🌱</span><div><b>ازرع محصولًا</b><small><i id="cropProgress"></i></small></div><strong id="cropCount">0/3</strong></div>
+      <div class="quest" id="qFamily"><span class="questIcon">🏠</span><div><b>وسّع العائلة</b><small><i id="familyProgress"></i></small></div><strong id="familyCount">1/5</strong></div>
+    </aside>
+
+    <aside class="familyPanel">
+      <div class="panelTitle"><span>عائلتي</span><span id="familyScore">1 فرد</span></div>
+      <div id="familyList" class="familyList"></div>
+    </aside>
+
+    <div id="toast" class="toast"></div>
+
+    <div id="shop" class="modal hidden">
+      <div class="modalCard">
+        <button class="close" data-close="shop">×</button>
+        <h2>سوق المزرعة</h2>
+        <p>استثمر ثروتك لتنمية مزرعتك وعائلتك</p>
+        <div class="shopGrid">
+          <button class="shopItem" id="buySeeds"><span>🌱</span><div><b>أكياس بذور</b><small>دعائم المحصول</small></div><strong>6 💰</strong></button>
+          <button class="shopItem" id="buyFeed"><span>🌾</span><div><b>علف الدجاجة</b><small>بيض أسرع</small></div><strong>8 💰</strong></button>
+          <button class="shopItem" id="buyFence"><span>🪵</span><div><b>توسعة الحظيرة</b><small>سعة أكبر</small></div><strong>25 💰</strong></button>
+          <button class="shopItem" id="buyWife"><span>👩</span><div><b>إتمام الزواج</b><small>تبدأ الحياة معًا</small></div><strong>35 💰</strong></button>
+          <button class="shopItem" id="buyChild"><span>👶</span><div><b>طفل جديد</b><small>يزيد سعاد العائلة</small></div><strong>60 💰</strong></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="start" class="start">
+      <div class="startCard">
+        <div class="sunRise"></div>
+        <h1>مزرعة الأحلام</h1>
+        <p>ابدأ برجل ودجاجة صغيرة، وابنِ أحلى حياة على مهل.</p>
+        <button id="startBtn">ابدأ الحكاية <span>←</span></button>
+      </div>
+    </div>
+
+    <nav class="actionBar">
+      <button id="shopBtn"><span>🧺</span><small>السوق</small></button>
+      <button id="actionBtn" class="mainAction"><span id="actionIcon">✋</span><small id="actionText">تفاعل</small></button>
+      <button id="sleepBtn"><span>🌙</span><small>نهاية اليوم</small></button>
+    </nav>
+
+    <div class="touch" id="touch"><div class="stick" id="stick"></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
