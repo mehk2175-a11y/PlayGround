@@ -23,7 +23,7 @@ function makeLevel(n){
  goal={x:len-120,y:n===2?470:530,w:72,h:125};
  updateHUD();
 }
-function updateHUD(){document.getElementById('coins').textContent=coins;document.getElementById('webs').textContent=webAmmo;document.getElementById('hearts').textContent='♥ '.repeat(lives).trim();}
+function updateHUD(){document.getElementById('coins').textContent=coins;document.getElementById('webs').textContent='∞';document.getElementById('hearts').textContent='♥ '.repeat(lives).trim();}
 function toast(text){const t=document.getElementById('toast');t.textContent=text;t.classList.add('toast-show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('toast-show'),1300)}
 
 function buttonControls(){document.querySelectorAll('.control-btn').forEach(b=>{const k=b.dataset.key;const down=e=>{e.preventDefault();keys[k]=true;b.classList.add('pressed')};const up=e=>{e.preventDefault();keys[k]=false;b.classList.remove('pressed')};b.addEventListener('pointerdown',down);b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('pointerleave',up)})}
@@ -31,7 +31,7 @@ buttonControls();
 window.addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key))keys.left=true;if(['ArrowRight','d','D'].includes(e.key))keys.right=true;if(['ArrowUp','w','W',' '].includes(e.key))keys.jump=true;if(['x','X','z','Z'].includes(e.key))keys.web=true});
 window.addEventListener('keyup',e=>{if(['ArrowLeft','a','A'].includes(e.key))keys.left=false;if(['ArrowRight','d','D'].includes(e.key))keys.right=false;if(['ArrowUp','w','W',' '].includes(e.key))keys.jump=false;if(['x','X','z','Z'].includes(e.key))keys.web=false});
 
-function webShot(){if(webAmmo<=0)return;webAmmo--;shots.push({x:player.x+player.facing*45,y:player.y+32,vx:player.facing*13,life:90});updateHUD();playTone(480,.06)}
+function webShot(){shots.push({x:player.x+player.facing*45,y:player.y+32,vx:player.facing*13,life:90});updateHUD();playTone(480,.06)}
 let wasJump=false,wasWeb=false;
 function update(){
  if(state!== 'play')return;
