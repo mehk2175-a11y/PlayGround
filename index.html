@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>مغامرات الرجل العنكبوت الصغير</title>
+  <style>
+    :html,body{height:100%;overflow:hidden} *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+    body{margin:0;background:#071634;color:#fff;font-family:Tahoma,Arial,sans-serif;touch-action:none}
+    #app{position:fixed;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#183c74,#071634 70%)}
+    #gameWrap{position:relative;width:min(100vw,calc(100vh * 16/9));aspect-ratio:16/9;max-height:100vh;overflow:hidden;background:#79c8ff}
+    canvas{display:block;width:100%;height:100%;image-rendering:auto}
+    .hud{position:absolute;inset:0 0 auto 0;height:72px;display:flex;justify-content:space-between;align-items:flex-start;padding:10px 14px;pointer-events:none;direction:ltr}
+    .player-card{display:flex;align-items:center;gap:8px;padding:5px 9px 5px 5px;background:rgba(7,22,52,.78);border:2px solid rgba(255,255,255,.7);border-radius:22px;box-shadow:0 5px 18px #06204466}
+    .player-card img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid #ffda58}
+    .player-name{font-weight:900;font-size:14px;direction:rtl}.hearts{color:#ff5277;font-size:17px;letter-spacing:2px}
+    .stats{display:flex;gap:8px}.pill{min-width:84px;height:52px;border-radius:16px;background:rgba(7,22,52,.82);border:2px solid rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;gap:7px;font-size:18px;font-weight:900;box-shadow:0 5px 18px #06204466}
+    .pill small{font-size:10px;color:#b7d7ff}
+    .controls{position:absolute;inset:auto 0 13px 0;display:flex;justify-content:space-between;padding:0 14px;pointer-events:none;direction:ltr}
+    .control-group{display:flex;gap:10px}.control-btn{pointer-events:auto;width:68px;height:68px;border:3px solid rgba(255,255,255,.82);border-radius:50%;background:rgba(8,31,70,.74);box-shadow:0 6px 18px #04162bb8,inset 0 2px 8px #fff3;color:white;font-size:30px;font-weight:bold;display:grid;place-items:center;user-select:none;cursor:pointer}
+    .control-btn.action{background:rgba(226,45,77,.82);font-size:22px}.control-btn:active,.control-btn.pressed{transform:scale(.92);background:#ffd95a;color:#153466}
+    #menu{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(160deg,#73cef8dd,#315b9fe6);direction:rtl}
+    #menu.hidden{display:none}.logo{font-size:clamp(24px,5vw,52px);font-weight:1000;line-height:1.05;text-shadow:0 5px 0 #8e1733,0 8px 20px #173a6a;margin:0 0 10px}.subtitle{font-size:clamp(13px,2vw,20px);font-weight:bold;margin:0 0 15px}
+    .level-row{display:flex;gap:9px;margin:12px}.level-btn{width:82px;height:82px;border-radius:18px;border:3px solid #fff;background:#ecf7ff;color:#12396b;font-weight:bold;cursor:pointer;box-shadow:0 6px 0 #8ab0d4}.level-btn.locked{filter:grayscale(.8);opacity:.65}.level-btn b{display:block;font-size:24px}.level-btn span{font-size:11px}
+    .play-btn{border:0;border-radius:24px;padding:13px 34px;background:#ff4767;color:white;font-size:21px;font-weight:bold;box-shadow:0 7px 0 #a51d43,0 12px 20px #173a6a66;cursor:pointer}.play-btn:active{transform:translateY(5px);box-shadow:0 2px 0 #a51d43}
+    #toast{position:absolute;z-index:15;top:86px;left:50%;transform:translateX(-50%) scale(.8);background:#fff;color:#173d70;border-radius:16px;padding:9px 18px;font-weight:bold;opacity:0;transition:.25s;direction:rtl}.toast-show{opacity:1!important;transform:translateX(-50%) scale(1)!important}
+    @media(max-height:520px){.hud{height:58px;padding:6px 10px}.player-card img{width:42px;height:42px}.player-card{height:48px}.pill{height:44px;min-width:74px}.control-btn{width:58px;height:58px}.controls{bottom:7px}.level-btn{width:68px;height:68px}.level-row{margin:6px}}
+  </style>
+</head>
+<body><div id="app"><div id="gameWrap">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div class="hud"><div class="player-card"><img src="assets/spiderman.png" alt="البطل"><div><div class="player-name">الرجل العنكبوت</div><div id="hearts" class="hearts">♥ ♥ ♥</div></div></div><div class="stats"><div class="pill"><span>⭐</span><div><div id="coins">0</div><small>نجوم</small></div></div><div class="pill"><span>🕸️</span><div><div id="webs">5</div><small>شبكات</small></div></div></div></div>
+  <div id="toast">أحسنت!</div>
+  <div class="controls"><div class="control-group"><div class="control-btn" data-key="left" aria-label="يسار">◀</div><div class="control-btn" data-key="right" aria-label="يمين">▶</div></div><div class="control-group"><div class="control-btn action" data-key="jump" aria-label="قفز">قفز</div><div class="control-btn action" data-key="web" aria-label="شبكة">🕸️</div></div></div>
+  <div id="menu"><h1 class="logo">مغامرات الرجل<br>العنكبوت الصغير</h1><p class="subtitle">اجمع النجوم وأنقذ الحي الهادئ</p><div class="level-row" id="levelRow"></div><button class="play-btn" id="playBtn">ابدأ اللعب</button></div>
+</div></div>
+<script src="game.js"></script>
+</body></html>
