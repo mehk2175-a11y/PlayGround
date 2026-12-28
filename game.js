@@ -1,9 +1,11 @@
 (()=>{'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
-const W=1280,H=720,keys={left:false,right:false,jump:false,web:false};
+let W=1280;const H=720,keys={left:false,right:false,jump:false,web:false};
 const portrait=new Image();portrait.src='assets/spiderman.png';
 let state='menu',level=0,unlocked=Number(localStorage.getItem('spiderUnlocked')||0),coins=0,webAmmo=5,lives=3,cam=0,toastTimer;
 let player,platforms,stars,enemies,shots,goal,particles=[];
+function resizeCanvas(){const wrap=document.getElementById('gameWrap'),width=Math.max(1,Math.round(H*wrap.clientWidth/wrap.clientHeight));if(width!==W){W=width;canvas.width=W}}
+window.addEventListener('resize',resizeCanvas,{passive:true});
 const levelNames=['حديقة التقطيع','أسطح المدينة','برج النجوم'];
 const levelColors=[['#67b9ed','#e8fbff','#79ae53'],['#7eb6df','#eff8ff','#cf7f58'],['#718bd1','#f7f8ff','#9a77ba']];
 function makeLevel(n){
@@ -48,7 +50,7 @@ function update(){
  shots.forEach(s=>{s.x+=s.vx;s.life--;enemies.forEach(e=>{if(e.alive&&Math.abs(s.x-e.x)<35&&Math.abs(s.y-e.y)<45){e.alive=false;s.life=0;coins+=2;updateHUD();playTone(620,.1);toast('أمسكت ببطء الشارع!')}})});shots=shots.filter(s=>s.life>0);
  player.inv=Math.max(0,player.inv-1);
  if(Math.abs(player.x-goal.x)<70&&Math.abs(player.y+40-(goal.y+60))<100){winLevel()}
- cam+=(player.x-640-cam)*.08;cam=Math.max(0,Math.min(cam,[1750,2100,2450][level]-W));
+ cam+=(player.x+player.w/2-W/2-cam)*.08;cam=Math.max(0,Math.min(cam,[1750,2100,2450][level]-W));
 }
 function hurt(){if(player.inv>0)return;lives--;player.inv=100;playTone(150,.25);updateHUD();if(lives<=0){toast('حاول مرة أخرى!');state='menu';showMenu()}else{player.x=90;player.y=510;player.vx=0;player.vy=0}}
 function winLevel(){if(state!== 'play')return;state='menu';unlocked=Math.max(unlocked,Math.min(2,level+1));localStorage.setItem('spiderUnlocked',unlocked);toast(level===2?'أنقذت المدينة كلها!':'مستوى مكتمل!');setTimeout(showMenu,300)}
@@ -81,8 +83,7 @@ let musicTimer;function startMusic(){initAudio();clearInterval(musicTimer);let i
 function showMenu(){state='menu';const menu=document.getElementById('menu');menu.classList.remove('hidden');const row=document.getElementById('levelRow');row.innerHTML='';for(let i=0;i<3;i++){const b=document.createElement('button');b.className='level-btn'+(i>unlocked?' locked':'');b.innerHTML=`<b>${i+1}</b><span>${levelNames[i]}</span>`;b.onclick=()=>{if(i<=unlocked){level=i;makeLevel(i);showReady()}};row.appendChild(b)}}
 function showReady(){if(level>unlocked)return;document.getElementById('menu').classList.add('hidden');state='play';toast('المستوى '+(level+1)+' — انطلق!')}
 document.getElementById('playBtn').onclick=()=>{initAudio();startMusic();level=Math.min(level,unlocked);makeLevel(level);showReady()};
-function loop(){update();draw();requestAnimationAnimationFrame(loop)}
 function frame(){update();draw();requestAnimationFrame(frame)}
-makeLevel(0);
+resizeCanvas();makeLevel(0);
 showMenu();frame();
 })();
